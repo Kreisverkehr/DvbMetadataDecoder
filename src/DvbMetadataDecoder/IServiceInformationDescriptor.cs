@@ -365,3 +365,8 @@ public interface IDataBroadcastIdDescriptor : IServiceInformationDescriptor
     ushort DataBroadcastId { get; }
     ReadOnlyMemory<byte> SelectorBytes { get; }
 }
+
+public interface IProgrammeDeliveryControlDescriptor : IServiceInformationDescriptor
+{
+    public ProgrammeIdentificationLabel ProgrammeIdentificationLabel { get;}
+}
