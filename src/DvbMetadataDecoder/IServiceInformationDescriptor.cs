@@ -312,5 +312,19 @@ public interface ILinkageDescriptor : IServiceInformationDescriptor
 
 public interface IStreamIdentifierDescriptor : IServiceInformationDescriptor
 {
-    byte ComponentTag {get;}
+    byte ComponentTag { get; }
+}
+
+public interface IParentalRatingDescriptor : IServiceInformationDescriptor
+{
+    IReadOnlyCollection<IParentalRating> Ratings { get; }
+
+    public interface IParentalRating
+    {
+        string CountryCode { get; }
+        bool IsUndefined { get; }
+        bool IsDefinedByBroadcaster { get; }
+        byte? BroadcasterDefinedValue { get; }
+        int? MinimumAge { get; }
+    }
 }
