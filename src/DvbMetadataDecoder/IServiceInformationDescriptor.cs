@@ -379,3 +379,8 @@ public interface IAc3Descriptor : IServiceInformationDescriptor
     byte? Asvc { get; }
     ReadOnlyMemory<byte> AdditionalInfoBytes { get; }
 }
+
+public interface IAncillaryDataDescriptor : IServiceInformationDescriptor
+{
+    AncillaryDataIdentifier AncillaryDataIdentifier {get;}
+}
