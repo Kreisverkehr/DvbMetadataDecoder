@@ -328,3 +328,16 @@ public interface IParentalRatingDescriptor : IServiceInformationDescriptor
         int? MinimumAge { get; }
     }
 }
+
+public interface ITeletextDescriptor : IServiceInformationDescriptor
+{
+    IReadOnlyCollection<ITeletextInfo> Entries { get; }
+
+    public interface ITeletextInfo
+    {
+        string Iso639Code { get; }
+        TeletextType Type { get; }
+        byte MagazineNumber { get; }
+        byte PageNumber { get; }
+    }
+}
