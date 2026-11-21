@@ -7,8 +7,8 @@ namespace Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation;
 
 internal abstract class Descriptor : IServiceInformationDescriptor
 {
-    private ushort _tag;
-    private ushort _length;
+    private byte _tag;
+    private byte _length;
 
     protected Descriptor(ReadOnlySpan<byte> data)
     {
@@ -16,7 +16,7 @@ internal abstract class Descriptor : IServiceInformationDescriptor
         _length = data[1];
     }
 
-    public ushort Tag => _tag;
+    public byte Tag => _tag;
 
     internal static void AddDescriptors(ReadOnlySpan<byte> data, IList<Descriptor> descriptors)
     {
@@ -78,10 +78,27 @@ internal abstract class Descriptor : IServiceInformationDescriptor
         0x6A => new Ac3Descriptor(data),
         0x6B => new AncillaryDataDescriptor(data),
         0x7C => new AacDescriptor(data),
+
+        0x7F => ExtensionDescriptor.CreateExtensionDescriptor(data),
         _ => new UnknownDescriptor(data)
     };
 
     internal static ConcurrentDictionary<ushort, ulong> UnknownDescriptors = [];
+}
+
+internal abstract class ExtensionDescriptor : Descriptor, IServiceInformationDescriptorExtension
+{
+    public ExtensionDescriptor(ReadOnlySpan<byte> data) : base(data)
+    {
+        TagExtension = data[2];
+    }
+
+    public byte TagExtension { get; private set; }
+
+    public static ExtensionDescriptor CreateExtensionDescriptor(ReadOnlySpan<byte> data) => data[2] switch
+    {
+        _ => new UnknownExtensionDescriptor(data)
+    };
 }
 
 [DebuggerDisplay("Tag = {Tag}, Length = {Data.Length}")]
@@ -95,4 +112,16 @@ internal class UnknownDescriptor : Descriptor, IUnknownDescriptor
     }
 
     public ReadOnlyMemory<byte> Data { get; private set; }
+}
+
+[DebuggerDisplay("Tag = {Tag}, Length = {Data.Length}")]
+internal class UnknownExtensionDescriptor : ExtensionDescriptor, IUnknownExtensionDescriptor
+{
+    public UnknownExtensionDescriptor(ReadOnlySpan<byte> data) : base(data)
+    {
+        SelectorBytes = data[3..].ToArray();
+        UnknownDescriptors.AddOrUpdate((ushort)((Tag << 8) | TagExtension), 1, (_, i) => i + 1);
+    }
+
+    public ReadOnlyMemory<byte> SelectorBytes { get; private set; }
 }

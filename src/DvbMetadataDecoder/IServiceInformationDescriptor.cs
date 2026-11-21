@@ -5,12 +5,22 @@ namespace Kreisverkehr.DvbMetadataDecoder;
 
 public interface IServiceInformationDescriptor
 {
-    public ushort Tag { get; }
+    public byte Tag { get; }
+}
+
+public interface IServiceInformationDescriptorExtension
+{
+    public byte TagExtension { get; }
 }
 
 public interface IUnknownDescriptor : IServiceInformationDescriptor
 {
     public ReadOnlyMemory<byte> Data { get; }
+}
+
+public interface IUnknownExtensionDescriptor : IServiceInformationDescriptor
+{
+    public ReadOnlyMemory<byte> SelectorBytes { get; }
 }
 
 public interface IVideoStreamDescriptor : IServiceInformationDescriptor
