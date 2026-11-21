@@ -52,6 +52,7 @@ internal abstract class Descriptor : IServiceInformationDescriptor
         0x10 => new SmoothingBufferDescriptor(data),
         0x11 => new StdDescriptor(data),
         0x12 => new IbpDescriptor(data),
+        0x13 => new CarouselIdentifierDescriptor(data),
         0x1B => new Mpeg4VideoDescriptor(data),
         0x1C => new Mpeg4AudioDescriptor(data),
 
@@ -98,7 +99,7 @@ internal abstract class ExtensionDescriptor : Descriptor, IServiceInformationDes
     public static ExtensionDescriptor CreateExtensionDescriptor(ReadOnlySpan<byte> data) => data[2] switch
     {
         0x06 => new SupplementaryAudioDescriptor(data),
-        
+
         _ => new UnknownExtensionDescriptor(data)
     };
 }

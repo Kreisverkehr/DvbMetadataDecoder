@@ -405,8 +405,22 @@ public interface IAacDescriptor : IServiceInformationDescriptor
 
 public interface ISupplementaryAudioDescriptor : IServiceInformationDescriptorExtension
 {
-    bool IsIndependantStream {get;}
-    EditorialClassification EditorialClassification {get;}
-    string? Iso639Code {get;}
+    bool IsIndependantStream { get; }
+    EditorialClassification EditorialClassification { get; }
+    string? Iso639Code { get; }
     ReadOnlyMemory<byte> PrivateDataBytes { get; }
+}
+
+public interface ICarouselIdentifierDescriptor : IServiceInformationDescriptor
+{
+    uint CarouselId { get; }
+    byte? ModuleVersion { get; }
+    ushort? ModuleId { get; }
+    ushort? BlockSize { get; }
+    uint? ModuleSize { get; }
+    byte? CompressionMethod { get; }
+    uint? OriginalSize { get; }
+    TimeSpan? Timeout { get; }
+    ReadOnlyMemory<byte>? ObjectKeyData { get; }
+    ReadOnlyMemory<byte>? PrivateDataBytes { get; }
 }
