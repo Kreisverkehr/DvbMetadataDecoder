@@ -368,5 +368,14 @@ public interface IDataBroadcastIdDescriptor : IServiceInformationDescriptor
 
 public interface IProgrammeDeliveryControlDescriptor : IServiceInformationDescriptor
 {
-    public ProgrammeIdentificationLabel ProgrammeIdentificationLabel { get;}
+    public ProgrammeIdentificationLabel ProgrammeIdentificationLabel { get; }
+}
+
+public interface IAc3Descriptor : IServiceInformationDescriptor
+{
+    byte? ComponentType { get; }
+    byte? BsId { get; }
+    byte? MainId { get; }
+    byte? Asvc { get; }
+    ReadOnlyMemory<byte> AdditionalInfoBytes { get; }
 }
