@@ -309,3 +309,8 @@ public interface ILinkageDescriptor : IServiceInformationDescriptor
         ushort? TargetServiceId { get; }
     }
 }
+
+public interface IStreamIdentifierDescriptor : IServiceInformationDescriptor
+{
+    byte ComponentTag {get;}
+}
