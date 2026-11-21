@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using Kreisverkehr.DvbMetadataDecoder;
 using Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation.Descriptors;
@@ -68,6 +69,8 @@ internal abstract class Descriptor : IServiceInformationDescriptor
 
         _ => new UnknownDescriptor(data)
     };
+
+    internal static ConcurrentDictionary<ushort, ulong> UnknownDescriptors = [];
 }
 
 [DebuggerDisplay("Tag = {Tag}, Length = {Data.Length}")]
@@ -76,6 +79,8 @@ internal class UnknownDescriptor : Descriptor, IUnknownDescriptor
     public UnknownDescriptor(ReadOnlySpan<byte> data) : base(data)
     {
         Data = data[2..].ToArray();
+
+        UnknownDescriptors.AddOrUpdate(Tag, 1, (_, i) => i + 1);
     }
 
     public ReadOnlyMemory<byte> Data { get; private set; }

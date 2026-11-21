@@ -1,3 +1,4 @@
+using Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation;
 using Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation.Tables;
 
 namespace Kreisverkehr.DvbMetadataDecoder;
@@ -12,6 +13,7 @@ public interface IDvbMetadataRepository
     IReadOnlyCollection<IEventInformationTable> OtherTransportStreamScheduleEventInformationTables { get; }
     IReadOnlyCollection<IServiceDescriptionTable> ActualTransportStreamServiceDescriptionTables { get; }
     IReadOnlyCollection<IServiceDescriptionTable> OtherTransportStreamServiceDescriptionTables { get; }
+    IReadOnlyDictionary<ushort, ulong> GloballyUnknownDescriptors { get; }
 }
 
 public class DvbMetadataRepository : IDvbMetadataRepository, IAsyncDisposable
@@ -50,6 +52,8 @@ public class DvbMetadataRepository : IDvbMetadataRepository, IAsyncDisposable
 
     public IReadOnlyCollection<IServiceDescriptionTable> OtherTransportStreamServiceDescriptionTables =>
         _serviceDescriptionTableCollector.OtherTransportStreamServiceDescriptionTables;
+
+    public IReadOnlyDictionary<ushort, ulong> GloballyUnknownDescriptors => Descriptor.UnknownDescriptors.AsReadOnly();
 
     public async ValueTask DisposeAsync()
     {

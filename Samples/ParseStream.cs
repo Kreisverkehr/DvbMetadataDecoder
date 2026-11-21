@@ -17,6 +17,7 @@ var metadataRepository = scope.ServiceProvider.GetRequiredService<IDvbMetadataRe
 ReadOnlyMemory<byte> data = await File.ReadAllBytesAsync(@"Samples/completemultiplex.ts");
 var feedTask = decoder.FeedAsync(data);
 
-
-
 await feedTask;
+
+foreach(var tagInfo in metadataRepository.GloballyUnknownDescriptors.OrderBy(g => g.Key))
+    Console.WriteLine($"0x{tagInfo.Key:X2} [{tagInfo.Key:000}] ({tagInfo.Value})");
