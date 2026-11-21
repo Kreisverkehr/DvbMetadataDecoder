@@ -260,3 +260,12 @@ public interface IContentDescriptor : IServiceInformationDescriptor
         ContentTypeInfo ContentTypeInfo { get; }
     }
 }
+
+public interface ICableDeliverySystemDescriptor : IServiceInformationDescriptor
+{
+    public decimal Frequency { get; }
+    public FecOuterScheme FecOuter { get; }
+    public CableModulationScheme Modulation { get; }
+    public decimal SymbolRate { get; }
+    public FecInnerScheme FecInner { get; }
+}
