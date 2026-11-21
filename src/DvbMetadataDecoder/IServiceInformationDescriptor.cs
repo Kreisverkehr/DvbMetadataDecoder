@@ -269,3 +269,43 @@ public interface ICableDeliverySystemDescriptor : IServiceInformationDescriptor
     public decimal SymbolRate { get; }
     public FecInnerScheme FecInner { get; }
 }
+
+public interface ILinkageDescriptor : IServiceInformationDescriptor
+{
+    ushort TransportStreamId { get; }
+    ushort OriginalNetworkId { get; }
+    ushort ServiceId { get; }
+    LinkageType LinkageType { get; }
+    IMobileHandoverInfo? MobileHandoverInfo { get; }
+    IEventLinkageInfo? EventLinkageInfo { get; }
+    IReadOnlyCollection<IExtendedEventLinkageInfo>? ExtendedEventLinkageInfo { get; }
+    ReadOnlyMemory<byte> PrivateData { get; }
+
+    public interface IMobileHandoverInfo
+    {
+        HandOverType HandOverType { get; }
+        bool OriginatedFromSdt { get; }
+        bool OriginatedFromNit { get; }
+        ushort? NetworkId { get; }
+        ushort? InitialServiceId { get; }
+    }
+
+    public interface IEventLinkageInfo
+    {
+        ushort TargetEventId { get; }
+        bool TargetIsListed { get; }
+        bool EventIsSimulcast { get; }
+    }
+
+    public interface IExtendedEventLinkageInfo : IEventLinkageInfo
+    {
+        LinkType LinkType { get; }
+        TargetIdType TargetIdType { get; }
+        bool UseTargetOriginalNetworkId { get; }
+        bool UseTargetServiceId { get; }
+        ushort? UserDefinedId { get; }
+        ushort? TargetTransportStreamId { get; }
+        ushort? TargetOriginalNetworkId { get; }
+        ushort? TargetServiceId { get; }
+    }
+}
