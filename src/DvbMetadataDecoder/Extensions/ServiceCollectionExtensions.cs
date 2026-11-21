@@ -5,7 +5,7 @@ using Kreisverkehr.DvbMetadataDecoder.Implementations.TransportStream;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
-public static class SsdpServiceCollectionExtensions
+public static class ServiceCollectionExtensions
 {
     public static IServiceCollection AddDvbMetadataDecoder(this IServiceCollection services) => services
         .AddScoped<IDvbMetadataDecoder, Kreisverkehr.DvbMetadataDecoder.DvbMetadataDecoder>()

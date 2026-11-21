@@ -6,7 +6,7 @@ namespace Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation.Des
 
 internal class ParentalRatingDescriptor : Descriptor, IParentalRatingDescriptor
 {
-    private readonly List<ParantalRating> _ratings = [];
+    private readonly List<ParentalRating> _ratings = [];
     public ParentalRatingDescriptor(ReadOnlySpan<byte> data) : base(data)
     {
         foreach (var entryData in data[2..].Chunk(4))
@@ -19,9 +19,9 @@ internal class ParentalRatingDescriptor : Descriptor, IParentalRatingDescriptor
 }
 
 [DebuggerDisplay("{CountryCode}: {MinimumAge} years")]
-internal class ParantalRating : IParentalRatingDescriptor.IParentalRating
+internal class ParentalRating : IParentalRatingDescriptor.IParentalRating
 {
-    public ParantalRating(ReadOnlySpan<byte> data)
+    public ParentalRating(ReadOnlySpan<byte> data)
     {
         CountryCode = Encoding.ASCII.GetString(data[0..3]);
         IsUndefined = data[3] == 0x00;
