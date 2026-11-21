@@ -73,6 +73,7 @@ internal abstract class Descriptor : IServiceInformationDescriptor
         0x5D => new MultilingualServiceNameDescriptor(data),
         0x5E => new MultilingualComponentNameDescriptor(data),
         0x5F => new PrivateDataSpecifierDescriptor(data),
+        0x66 => new DataBroadcastIdDescriptor(data),
 
         _ => new UnknownDescriptor(data)
     };

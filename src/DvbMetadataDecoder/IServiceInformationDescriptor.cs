@@ -359,3 +359,9 @@ public interface IPrivateDataSpecifierDescriptor : IServiceInformationDescriptor
 {
     uint PrivateDataSpecifier { get; }
 }
+
+public interface IDataBroadcastIdDescriptor : IServiceInformationDescriptor
+{
+    ushort DataBroadcastId { get; }
+    ReadOnlyMemory<byte> SelectorBytes { get; }
+}
