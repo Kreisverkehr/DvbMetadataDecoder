@@ -77,6 +77,7 @@ internal abstract class Descriptor : IServiceInformationDescriptor
         0x69 => new ProgrammeDeliveryControlDescriptor(data),
         0x6A => new Ac3Descriptor(data),
         0x6B => new AncillaryDataDescriptor(data),
+        0x7C => new AacDescriptor(data),
         _ => new UnknownDescriptor(data)
     };
 

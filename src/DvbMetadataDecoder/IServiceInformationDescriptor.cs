@@ -382,5 +382,13 @@ public interface IAc3Descriptor : IServiceInformationDescriptor
 
 public interface IAncillaryDataDescriptor : IServiceInformationDescriptor
 {
-    AncillaryDataIdentifier AncillaryDataIdentifier {get;}
+    AncillaryDataIdentifier AncillaryDataIdentifier { get; }
+}
+
+public interface IAacDescriptor : IServiceInformationDescriptor
+{
+    byte ProfileAndLevel { get; }
+    bool? SaocDePresent { get; }
+    byte? AacType { get; }
+    ReadOnlyMemory<byte> AdditionalInfoBytes { get; }
 }
