@@ -341,3 +341,16 @@ public interface ITeletextDescriptor : IServiceInformationDescriptor
         byte PageNumber { get; }
     }
 }
+
+public interface ISubtitlingDescriptor : IServiceInformationDescriptor
+{
+    IReadOnlyCollection<ISubtitlingInfo> Entries { get; }
+
+    public interface ISubtitlingInfo
+    {
+        string Iso639Code { get; }
+        byte SubtitlingType { get; }
+        ushort CompositionPageId { get; }
+        ushort AncillaryPageId { get; }
+    }
+}
