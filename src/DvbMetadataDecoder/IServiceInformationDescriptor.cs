@@ -354,3 +354,8 @@ public interface ISubtitlingDescriptor : IServiceInformationDescriptor
         ushort AncillaryPageId { get; }
     }
 }
+
+public interface IPrivateDataSpecifierDescriptor : IServiceInformationDescriptor
+{
+    uint PrivateDataSpecifier { get; }
+}
