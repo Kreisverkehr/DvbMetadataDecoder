@@ -26,5 +26,5 @@ internal class ServiceDescriptor : Descriptor, IServiceDescriptor
 
     public string ServiceName { get; private set; } = string.Empty;
 
-    public DvbServiceTypeInfo? ServiceInfo => StaticValues.ServiceTypes.TryGetValue(ServiceType, out DvbServiceTypeInfo? value) ? value : null;
+    public ServiceTypeInfo? ServiceInfo => StaticValues.ServiceTypes.TryGetValue(ServiceType, out ServiceTypeInfo? value) ? value : null;
 }

@@ -103,7 +103,7 @@ internal static class StaticValues
         #endregion HierarchyTypes
 
         #region ServiceTypes
-        Dictionary<byte, DvbServiceTypeInfo> serviceTypes = new()
+        Dictionary<byte, ServiceTypeInfo> serviceTypes = new()
         {
             [0x00] = new("reserved for future use"),
             [0x01] = new("digital television service", HasVideo: true, HasAudio: true),
@@ -151,10 +151,10 @@ internal static class StaticValues
         #endregion ServiceTypes
 
         #region ContentTypes
-        Dictionary<byte, DvbContentTypeInfo> contentTypes = new Dictionary<byte, DvbContentTypeInfo>
+        Dictionary<byte, ContentTypeInfo> contentTypes = new Dictionary<byte, ContentTypeInfo>
         {
             // Undefined content
-            [0x00] = new("Undefined", "undefined content", DvbContentTypeKind.Undefined),
+            [0x00] = new("Undefined", "undefined content", ContentTypeKind.Undefined),
 
             // Movie/Drama
             [0x10] = new("Movie/Drama", "movie/drama (general)"),
@@ -270,12 +270,12 @@ internal static class StaticValues
             {
                 contentTypes.TryAdd(
                     (byte)((level1 << 4) | level2),
-                    new("Reserved", "reserved for future use", DvbContentTypeKind.Reserved));
+                    new("Reserved", "reserved for future use", ContentTypeKind.Reserved));
             }
 
             contentTypes.TryAdd(
                 (byte)((level1 << 4) | 0x0F),
-                new("User defined", "user defined", DvbContentTypeKind.UserDefined));
+                new("User defined", "user defined", ContentTypeKind.UserDefined));
         }
 
         // Reserved level 1: 0xD und 0xE
@@ -285,7 +285,7 @@ internal static class StaticValues
             {
                 contentTypes.TryAdd(
                     (byte)((level1 << 4) | level2),
-                    new("Reserved", "reserved for future use", DvbContentTypeKind.Reserved));
+                    new("Reserved", "reserved for future use", ContentTypeKind.Reserved));
             }
         }
 
@@ -294,7 +294,7 @@ internal static class StaticValues
         {
             contentTypes.TryAdd(
                 (byte)(0xF0 | level2),
-                new("User defined", "user defined", DvbContentTypeKind.UserDefined));
+                new("User defined", "user defined", ContentTypeKind.UserDefined));
         }
 
         ContentTypes = contentTypes.AsReadOnly();
@@ -305,7 +305,7 @@ internal static class StaticValues
 
     internal static readonly IReadOnlyDictionary<byte, string> HierarchyTypes;
 
-    internal static readonly IReadOnlyDictionary<byte, DvbServiceTypeInfo> ServiceTypes;
+    internal static readonly IReadOnlyDictionary<byte, ServiceTypeInfo> ServiceTypes;
 
-    internal static readonly IReadOnlyDictionary<byte, DvbContentTypeInfo> ContentTypes;
+    internal static readonly IReadOnlyDictionary<byte, ContentTypeInfo> ContentTypes;
 }

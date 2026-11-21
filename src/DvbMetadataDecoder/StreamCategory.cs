@@ -1,4 +1,4 @@
-namespace Kreisverkehr.DvbMetadataDecoder.Lookups;
+namespace Kreisverkehr.DvbMetadataDecoder;
 
 public enum StreamCategory
 {

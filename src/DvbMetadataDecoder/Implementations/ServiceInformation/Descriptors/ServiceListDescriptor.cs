@@ -28,6 +28,6 @@ internal class ServiceListDescriptor : Descriptor, IServiceListDescriptor
 
         public byte ServiceType {get;private set;}
 
-        public DvbServiceTypeInfo? Info => StaticValues.ServiceTypes.TryGetValue(ServiceType, out DvbServiceTypeInfo? value) ? value : null;
+        public ServiceTypeInfo? Info => StaticValues.ServiceTypes.TryGetValue(ServiceType, out ServiceTypeInfo? value) ? value : null;
     }
 }

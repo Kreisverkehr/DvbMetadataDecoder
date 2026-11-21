@@ -31,6 +31,6 @@ internal class ContentDescriptor : Descriptor, IContentDescriptor
 
         public byte UserByte { get; private set; }
 
-        public DvbContentTypeInfo ContentTypeInfo => StaticValues.ContentTypes[type];
+        public ContentTypeInfo ContentTypeInfo => StaticValues.ContentTypes[type];
     }
 }

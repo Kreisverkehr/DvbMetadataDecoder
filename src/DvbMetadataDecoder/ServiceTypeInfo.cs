@@ -1,6 +1,6 @@
-namespace Kreisverkehr.DvbMetadataDecoder.Lookups;
+namespace Kreisverkehr.DvbMetadataDecoder;
 
-public sealed record DvbServiceTypeInfo(
+public sealed record ServiceTypeInfo(
     string Description,
     bool HasVideo = false,
     bool HasAudio = false,

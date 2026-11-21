@@ -165,7 +165,7 @@ public interface IServiceListDescriptor : IServiceInformationDescriptor
     {
         ushort ServiceId { get; }
         byte ServiceType { get; }
-        DvbServiceTypeInfo? Info { get; }
+        ServiceTypeInfo? Info { get; }
     }
 }
 
@@ -246,7 +246,7 @@ public interface IServiceDescriptor : IServiceInformationDescriptor
     byte ServiceType { get; }
     string ServiceProviderName { get; }
     string ServiceName { get; }
-    public DvbServiceTypeInfo? ServiceInfo { get; }
+    public ServiceTypeInfo? ServiceInfo { get; }
 }
 
 public interface IContentDescriptor : IServiceInformationDescriptor
@@ -257,6 +257,6 @@ public interface IContentDescriptor : IServiceInformationDescriptor
         byte Level1Type { get; }
         byte Level2Type { get; }
         byte UserByte { get; }
-        DvbContentTypeInfo ContentTypeInfo { get; }
+        ContentTypeInfo ContentTypeInfo { get; }
     }
 }
