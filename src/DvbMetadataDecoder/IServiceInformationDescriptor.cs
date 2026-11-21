@@ -257,5 +257,6 @@ public interface IContentDescriptor : IServiceInformationDescriptor
         byte Level1Type { get; }
         byte Level2Type { get; }
         byte UserByte { get; }
+        DvbContentTypeInfo ContentTypeInfo { get; }
     }
 }

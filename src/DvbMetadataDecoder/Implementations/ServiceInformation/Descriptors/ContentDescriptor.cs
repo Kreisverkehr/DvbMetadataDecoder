@@ -1,4 +1,5 @@
 using Kreisverkehr.DvbMetadataDecoder.Extensions;
+using Kreisverkehr.DvbMetadataDecoder.Lookups;
 
 namespace Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation.Descriptors;
 
@@ -17,17 +18,19 @@ internal class ContentDescriptor : Descriptor, IContentDescriptor
 
     private class ContentType : IContentDescriptor.IContentType
     {
+        private readonly byte type;
         public ContentType(ReadOnlySpan<byte> data)
         {
-            Level1Type = (byte)(data[0] >> 4);
-            Level2Type = (byte)(data[0] & 0x0F);
+            type = data[0];
             UserByte = data[1];
         }
 
-        public byte Level1Type { get; private set; }
+        public byte Level1Type => (byte)(type >> 4);
 
-        public byte Level2Type { get; private set; }
+        public byte Level2Type => (byte)(type & 0x0F);
 
         public byte UserByte { get; private set; }
+
+        public DvbContentTypeInfo ContentTypeInfo => StaticValues.ContentTypes[type];
     }
 }
