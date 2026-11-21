@@ -402,3 +402,11 @@ public interface IAacDescriptor : IServiceInformationDescriptor
     byte? AacType { get; }
     ReadOnlyMemory<byte> AdditionalInfoBytes { get; }
 }
+
+public interface ISupplementaryAudioDescriptor : IServiceInformationDescriptorExtension
+{
+    bool IsIndependantStream {get;}
+    EditorialClassification EditorialClassification {get;}
+    string? Iso639Code {get;}
+    ReadOnlyMemory<byte> PrivateDataBytes { get; }
+}

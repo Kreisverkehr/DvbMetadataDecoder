@@ -97,6 +97,8 @@ internal abstract class ExtensionDescriptor : Descriptor, IServiceInformationDes
 
     public static ExtensionDescriptor CreateExtensionDescriptor(ReadOnlySpan<byte> data) => data[2] switch
     {
+        0x06 => new SupplementaryAudioDescriptor(data),
+        
         _ => new UnknownExtensionDescriptor(data)
     };
 }
