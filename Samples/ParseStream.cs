@@ -1,6 +1,10 @@
 #:project ../src/DvbMetadataDecoder/DvbMetadataDecoder.csproj
 #:package Microsoft.Extensions.DependencyInjection@10.0.*
+#:package System.Text.Json@*
+#:property PublishAot=false 
 
+using System.Security;
+using System.Text.Json;
 using Kreisverkehr.DvbMetadataDecoder;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -18,6 +22,8 @@ ReadOnlyMemory<byte> data = await File.ReadAllBytesAsync(@"Samples/completemulti
 var feedTask = decoder.FeedAsync(data);
 
 await feedTask;
+
+await JsonSerializer.SerializeAsync(File.OpenWrite("Samples/out.json"), metadataRepository);
 
 foreach(var tagInfo in metadataRepository.GloballyUnknownDescriptors.OrderBy(g => g.Key))
     Console.WriteLine($"0x{tagInfo.Key:X2} [{tagInfo.Key:000}] ({tagInfo.Value})");

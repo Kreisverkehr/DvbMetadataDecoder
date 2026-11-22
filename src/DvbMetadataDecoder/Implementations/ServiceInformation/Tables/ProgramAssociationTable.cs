@@ -62,7 +62,7 @@ internal class ProgramAssociationTable : IProgramAssociationTable, IAsyncDisposa
 
     public IReadOnlyCollection<ushort> NetworkPids => _published.NetworkPids;
 
-    public IReadOnlyCollection<(ushort ProgramNumber, ushort ProgramMapPid)> PidAssociations => _published.PidAssociations;
+    public IReadOnlyCollection<IPidAssociation> PidAssociations => _published.PidAssociations;
 
     public IEnumerable<ushort> ProgramMapPids => PidAssociations.Select(a => a.ProgramMapPid);
 
@@ -82,5 +82,5 @@ internal class ProgramAssociationTable : IProgramAssociationTable, IAsyncDisposa
         }
     }
 
-    private sealed record PublishedPat(ushort TransportStreamId, byte VersionNumber, IReadOnlyCollection<ushort> NetworkPids, IReadOnlyCollection<(ushort ProgramNumber, ushort ProgramMapPid)> PidAssociations);
+    private sealed record PublishedPat(ushort TransportStreamId, byte VersionNumber, IReadOnlyCollection<ushort> NetworkPids, IReadOnlyCollection<IPidAssociation> PidAssociations);
 }

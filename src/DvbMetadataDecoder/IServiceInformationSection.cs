@@ -21,7 +21,7 @@ public interface IProgramAssociationSection : IServiceInformationSection
 {
     ushort TransportStreamId { get; }
     IReadOnlyCollection<ushort> NetworkPids { get; }
-    IReadOnlyCollection<(ushort ProgramNumber, ushort ProgramMapPid)> PidAssociations { get; }
+    IReadOnlyCollection<IPidAssociation> PidAssociations { get; }
 }
 
 public interface IConditionalAccessSection : IServiceInformationSection

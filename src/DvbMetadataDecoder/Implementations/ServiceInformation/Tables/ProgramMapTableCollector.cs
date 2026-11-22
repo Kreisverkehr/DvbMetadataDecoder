@@ -1,4 +1,5 @@
 using System.Threading.Channels;
+using Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation.Sections;
 
 namespace Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation.Tables;
 
@@ -8,7 +9,7 @@ internal sealed class ProgramMapTableCollector : IAsyncDisposable
     private readonly ChannelReader<(ushort Pid, IServiceInformationSection Section)> _subscription;
     private readonly CancellationTokenSource _shutdown = new();
     private readonly Task _worker;
-    private readonly Dictionary<(ushort Pid, ushort ProgramNumber), Candidate> _candidates = [];
+    private readonly Dictionary<ushort, Candidate> _candidates = [];
     private volatile IProgramMapTable[] _published = [];
 
     public ProgramMapTableCollector(
@@ -20,17 +21,7 @@ internal sealed class ProgramMapTableCollector : IAsyncDisposable
         _worker = ProcessSections(_shutdown.Token);
     }
 
-    public IReadOnlyCollection<IProgramMapTable> ProgramMapTables
-    {
-        get
-        {
-            var associations = _programAssociationTable.PidAssociations.ToHashSet();
-            var currentTables = _published
-                .Where(table => associations.Contains((table.ProgramNumber, table.ProgramMapPid)))
-                .ToArray();
-            return Array.AsReadOnly(currentTables);
-        }
-    }
+    public IReadOnlyCollection<IProgramMapTable> ProgramMapTables => _published.AsReadOnly();
 
     private async Task ProcessSections(CancellationToken cancellationToken)
     {
@@ -46,21 +37,12 @@ internal sealed class ProgramMapTableCollector : IAsyncDisposable
                     continue;
                 }
 
-                var associations = _programAssociationTable.PidAssociations;
-                if (!associations.Contains((programMapSection.ProgramNumber, pid)))
-                {
-                    continue;
-                }
-
-                RemoveCandidatesForInactiveAssociations(associations);
-
-                var key = (Pid: pid, programMapSection.ProgramNumber);
-                if (!_candidates.TryGetValue(key, out var candidate) ||
+                if (!_candidates.TryGetValue(pid, out var candidate) ||
                     candidate.VersionNumber != programMapSection.VersionNumber ||
                     candidate.LastSectionNumber != programMapSection.LastSectionNumber)
                 {
                     candidate = new(programMapSection.VersionNumber, programMapSection.LastSectionNumber);
-                    _candidates[key] = candidate;
+                    _candidates[pid] = candidate;
                 }
 
                 candidate.Sections[programMapSection.SectionNumber] = programMapSection;
@@ -73,7 +55,7 @@ internal sealed class ProgramMapTableCollector : IAsyncDisposable
                 var pcrPid = sections[0].PcrPid;
                 if (sections.Any(candidateSection => candidateSection.PcrPid != pcrPid))
                 {
-                    _candidates.Remove(key);
+                    _candidates.Remove(pid);
                     continue;
                 }
 
@@ -87,23 +69,10 @@ internal sealed class ProgramMapTableCollector : IAsyncDisposable
                     Array.AsReadOnly(descriptors),
                     Array.AsReadOnly(elementaryStreams));
 
-                var publishedTables = _published.ToDictionary(
-                    table => (table.ProgramMapPid, table.ProgramNumber));
-                publishedTables[key] = snapshot;
+                var publishedTables = _published.ToDictionary(table => table.ProgramMapPid);
+                publishedTables[pid] = snapshot;
                 _published = publishedTables.Values.ToArray();
             }
-        }
-    }
-
-    private void RemoveCandidatesForInactiveAssociations(
-        IReadOnlyCollection<(ushort ProgramNumber, ushort ProgramMapPid)> associations)
-    {
-        var activeAssociations = associations.ToHashSet();
-        foreach (var key in _candidates.Keys
-                     .Where(key => !activeAssociations.Contains((key.ProgramNumber, key.Pid)))
-                     .ToArray())
-        {
-            _candidates.Remove(key);
         }
     }
 

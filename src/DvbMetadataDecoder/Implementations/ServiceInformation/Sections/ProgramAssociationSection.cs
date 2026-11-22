@@ -6,7 +6,7 @@ namespace Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation.Sec
 internal class ProgramAssociationSection : Section, IProgramAssociationSection
 {
     internal readonly List<ushort> _networkPids = [];
-    internal readonly List<(ushort ProgramNumber, ushort ProgramMapPid)> _pidAssociations = [];
+    internal readonly List<PidAssociation> _pidAssociations = [];
 
     public ProgramAssociationSection(ReadOnlySpan<byte> data) : base(data)
     {
@@ -22,13 +22,32 @@ internal class ProgramAssociationSection : Section, IProgramAssociationSection
             if (progNum == 0)
                 _networkPids.Add(pid);
             else
-                _pidAssociations.Add((progNum, pid));
+                _pidAssociations.Add(new(progNum, pid));
         }
     }
 
     public IReadOnlyCollection<ushort> NetworkPids => _networkPids.AsReadOnly();
 
-    public IReadOnlyCollection<(ushort ProgramNumber, ushort ProgramMapPid)> PidAssociations => _pidAssociations.AsReadOnly();
+    public IReadOnlyCollection<IPidAssociation> PidAssociations => _pidAssociations.AsReadOnly();
 
     public ushort TransportStreamId { get; private set; }
+}
+
+internal class PidAssociation(ushort programNumber, ushort programMapPid) : IPidAssociation
+{
+    public ushort ProgramNumber => programNumber;
+
+    public ushort ProgramMapPid => programMapPid;
+
+    public override int GetHashCode()
+        => ProgramNumber.GetHashCode()
+         | ProgramMapPid.GetHashCode();
+
+    public override bool Equals(object? obj) 
+        => obj is IPidAssociation assoc && assoc.Equals(this);
+
+    public bool Equals(IPidAssociation? other)
+        => other is not null 
+        && other.ProgramNumber == ProgramNumber
+        && other.ProgramMapPid == ProgramMapPid;
 }

@@ -1,5 +1,13 @@
+using System.Text.Json.Serialization;
+using Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation.Tables;
+
 namespace Kreisverkehr.DvbMetadataDecoder;
 
+[JsonPolymorphic(UnknownDerivedTypeHandling = JsonUnknownDerivedTypeHandling.FallBackToNearestAncestor)]
+[JsonDerivedType(typeof(IProgramAssociationTable), nameof(IProgramAssociationTable))]
+[JsonDerivedType(typeof(IProgramMapTable), nameof(IProgramMapTable))]
+[JsonDerivedType(typeof(IEventInformationTable), nameof(IEventInformationTable))]
+[JsonDerivedType(typeof(IServiceDescriptionTable), nameof(IServiceDescriptionTable))]
 public interface IServiceInformationTable;
 
 public interface IProgramAssociationTable : IServiceInformationTable
@@ -7,8 +15,15 @@ public interface IProgramAssociationTable : IServiceInformationTable
     ushort TransportStreamId { get; }
     byte VersionNumber { get; }
     IReadOnlyCollection<ushort> NetworkPids { get; }
-    IReadOnlyCollection<(ushort ProgramNumber, ushort ProgramMapPid)> PidAssociations { get; }
+    IReadOnlyCollection<IPidAssociation> PidAssociations { get; }
+    [JsonIgnore]
     IEnumerable<ushort> ProgramMapPids { get; }
+}
+
+public interface IPidAssociation : IEquatable<IPidAssociation>
+{
+    ushort ProgramNumber { get; }
+    ushort ProgramMapPid { get; }
 }
 
 public interface IProgramMapTable : IServiceInformationTable
@@ -27,6 +42,7 @@ public interface IEventInformationTable : IServiceInformationTable
     ushort TransportStreamId { get; }
     ushort OriginalNetworkId { get; }
     IReadOnlyCollection<IEventInformationSubtable> Subtables { get; }
+    [JsonIgnore]
     IReadOnlyCollection<IEventInformationSection.IEventInformation> Events { get; }
 }
 

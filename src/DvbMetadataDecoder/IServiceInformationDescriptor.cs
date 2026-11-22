@@ -1,14 +1,63 @@
 using System.Dynamic;
+using System.Text.Json.Serialization;
 using Kreisverkehr.DvbMetadataDecoder.Lookups;
 
 namespace Kreisverkehr.DvbMetadataDecoder;
 
+[JsonPolymorphic(UnknownDerivedTypeHandling = JsonUnknownDerivedTypeHandling.FallBackToNearestAncestor)]
+[JsonDerivedType(typeof(IUnknownDescriptor), nameof(IUnknownDescriptor))]
+[JsonDerivedType(typeof(IUnknownExtensionDescriptor), nameof(IUnknownExtensionDescriptor))]
+[JsonDerivedType(typeof(IVideoStreamDescriptor), nameof(IVideoStreamDescriptor))]
+[JsonDerivedType(typeof(IAudioStreamDescriptor), nameof(IAudioStreamDescriptor))]
+[JsonDerivedType(typeof(IHierarchyDescriptor), nameof(IHierarchyDescriptor))]
+[JsonDerivedType(typeof(IRegistrationDescriptor), nameof(IRegistrationDescriptor))]
+[JsonDerivedType(typeof(IDataStreamAlignmentDescriptor), nameof(IDataStreamAlignmentDescriptor))]
+[JsonDerivedType(typeof(ITargetBackgroundGridDescriptor), nameof(ITargetBackgroundGridDescriptor))]
+[JsonDerivedType(typeof(IVideoWindowDescriptor), nameof(IVideoWindowDescriptor))]
+[JsonDerivedType(typeof(IConditionalAccessDescriptor), nameof(IConditionalAccessDescriptor))]
+[JsonDerivedType(typeof(IIso639LanguageDescriptor), nameof(IIso639LanguageDescriptor))]
+[JsonDerivedType(typeof(ISystemClockDescriptor), nameof(ISystemClockDescriptor))]
+[JsonDerivedType(typeof(IMultiplexBufferUtilizationDescriptor), nameof(IMultiplexBufferUtilizationDescriptor))]
+[JsonDerivedType(typeof(ICopyrightDescriptor), nameof(ICopyrightDescriptor))]
+[JsonDerivedType(typeof(IMaximumBitrateDescriptor), nameof(IMaximumBitrateDescriptor))]
+[JsonDerivedType(typeof(IPrivateDataIndicatorDescriptor), nameof(IPrivateDataIndicatorDescriptor))]
+[JsonDerivedType(typeof(ISmoothingBufferDescriptor), nameof(ISmoothingBufferDescriptor))]
+[JsonDerivedType(typeof(IStdDescriptor), nameof(IStdDescriptor))]
+[JsonDerivedType(typeof(IIbpDescriptor), nameof(IIbpDescriptor))]
+[JsonDerivedType(typeof(IMpeg4Descriptor), nameof(IMpeg4Descriptor))]
+[JsonDerivedType(typeof(IMpeg4VideoDescriptor), nameof(IMpeg4VideoDescriptor))]
+[JsonDerivedType(typeof(IMpeg4AudioDescriptor), nameof(IMpeg4AudioDescriptor))]
+[JsonDerivedType(typeof(INetworkNameDescriptor), nameof(INetworkNameDescriptor))]
+[JsonDerivedType(typeof(IServiceListDescriptor), nameof(IServiceListDescriptor))]
+[JsonDerivedType(typeof(IShortEventDescriptor), nameof(IShortEventDescriptor))]
+[JsonDerivedType(typeof(IExtendedEventDescriptor), nameof(IExtendedEventDescriptor))]
+[JsonDerivedType(typeof(IComponentDescriptor), nameof(IComponentDescriptor))]
+[JsonDerivedType(typeof(IMultilingualNetworkNameDescriptor), nameof(IMultilingualNetworkNameDescriptor))]
+[JsonDerivedType(typeof(IMultilingualBouquetNameDescriptor), nameof(IMultilingualBouquetNameDescriptor))]
+[JsonDerivedType(typeof(IMultilingualServiceNameDescriptor), nameof(IMultilingualServiceNameDescriptor))]
+[JsonDerivedType(typeof(IMultilingualComponentNameDescriptor), nameof(IMultilingualComponentNameDescriptor))]
+[JsonDerivedType(typeof(IServiceDescriptor), nameof(IServiceDescriptor))]
+[JsonDerivedType(typeof(IContentDescriptor), nameof(IContentDescriptor))]
+[JsonDerivedType(typeof(ICableDeliverySystemDescriptor), nameof(ICableDeliverySystemDescriptor))]
+[JsonDerivedType(typeof(ILinkageDescriptor), nameof(ILinkageDescriptor))]
+[JsonDerivedType(typeof(IStreamIdentifierDescriptor), nameof(IStreamIdentifierDescriptor))]
+[JsonDerivedType(typeof(IParentalRatingDescriptor), nameof(IParentalRatingDescriptor))]
+[JsonDerivedType(typeof(ITeletextDescriptor), nameof(ITeletextDescriptor))]
+[JsonDerivedType(typeof(ISubtitlingDescriptor), nameof(ISubtitlingDescriptor))]
+[JsonDerivedType(typeof(IPrivateDataSpecifierDescriptor), nameof(IPrivateDataSpecifierDescriptor))]
+[JsonDerivedType(typeof(IDataBroadcastIdDescriptor), nameof(IDataBroadcastIdDescriptor))]
+[JsonDerivedType(typeof(IProgrammeDeliveryControlDescriptor), nameof(IProgrammeDeliveryControlDescriptor))]
+[JsonDerivedType(typeof(IAc3Descriptor), nameof(IAc3Descriptor))]
+[JsonDerivedType(typeof(IAncillaryDataDescriptor), nameof(IAncillaryDataDescriptor))]
+[JsonDerivedType(typeof(IAacDescriptor), nameof(IAacDescriptor))]
+[JsonDerivedType(typeof(ISupplementaryAudioDescriptor), nameof(ISupplementaryAudioDescriptor))]
+[JsonDerivedType(typeof(ICarouselIdentifierDescriptor), nameof(ICarouselIdentifierDescriptor))]
 public interface IServiceInformationDescriptor
 {
     public byte Tag { get; }
 }
 
-public interface IServiceInformationDescriptorExtension
+public interface IServiceInformationDescriptorExtension : IServiceInformationDescriptor
 {
     public byte TagExtension { get; }
 }
@@ -300,6 +349,8 @@ public interface ILinkageDescriptor : IServiceInformationDescriptor
         ushort? InitialServiceId { get; }
     }
 
+    [JsonPolymorphic(UnknownDerivedTypeHandling = JsonUnknownDerivedTypeHandling.FallBackToNearestAncestor)]
+    [JsonDerivedType(typeof(IExtendedEventLinkageInfo), nameof(IExtendedEventLinkageInfo))]
     public interface IEventLinkageInfo
     {
         ushort TargetEventId { get; }
