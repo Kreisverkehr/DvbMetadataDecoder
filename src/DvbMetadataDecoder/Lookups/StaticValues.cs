@@ -71,9 +71,9 @@ internal static class StaticValues
             streamTypes.TryAdd(type, new(type, "Reserved", StreamCategory.Reserved));
         }
 
-        for(byte type = 0x80; type <= 0xFF; type ++)
+        for (int type = 0x80; type <= 0xFF; type++)
         {
-            streamTypes.TryAdd(type, new(type, "User Private", StreamCategory.UserPrivate));
+            streamTypes.TryAdd((byte)type, new((byte)type, "User Private", StreamCategory.UserPrivate));
         }
 
         StreamTypes = streamTypes.AsReadOnly();
@@ -142,9 +142,9 @@ internal static class StaticValues
             [0x22] = new("AVS3 digital television service", HasVideo: true, HasAudio: true, VideoCodec: "AVS3")
         };
 
-        for(byte type = 0x23; type <= 0xFF; type++)
+        for(int type = 0x23; type <= 0xFF; type++)
         {
-            serviceTypes.TryAdd(type, new("reserved for future use"));
+            serviceTypes.TryAdd((byte)type, new("reserved for future use"));
         }
 
         ServiceTypes = serviceTypes.AsReadOnly();
