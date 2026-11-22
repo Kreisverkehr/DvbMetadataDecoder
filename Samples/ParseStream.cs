@@ -23,6 +23,8 @@ var feedTask = decoder.FeedAsync(data);
 
 await feedTask;
 
+if(File.Exists("Samples/out.json"))
+    File.Delete("Samples/out.json");
 await JsonSerializer.SerializeAsync(File.OpenWrite("Samples/out.json"), metadataRepository);
 
 foreach(var tagInfo in metadataRepository.GloballyUnknownDescriptors.OrderBy(g => g.Key))

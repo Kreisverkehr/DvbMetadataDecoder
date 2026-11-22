@@ -3,7 +3,7 @@ namespace Kreisverkehr.DvbMetadataDecoder.Implementations.ServiceInformation.Sec
 internal class NetworkInformationSection : Section, INetworkInformationSection
 {
     private List<Descriptor> _descriptors = [];
-    private List<NetworkInfoEntry> _entries = [];
+    private List<TransportStreamInfo> _entries = [];
 
     public NetworkInformationSection(ReadOnlySpan<byte> data) : base(data)
     {
@@ -19,7 +19,7 @@ internal class NetworkInformationSection : Section, INetworkInformationSection
         while (entryStart < entriesLength + descriptorLength + 4)
         {
             ushort currentEntryLength = (ushort)(((bodyData[entryStart + 4] & 0b00001111) << 8) | bodyData[entryStart + 5]);
-            _entries.Add(new NetworkInfoEntry(bodyData.Slice(entryStart, currentEntryLength + 6)));
+            _entries.Add(new(bodyData.Slice(entryStart, currentEntryLength + 6)));
             entryStart += currentEntryLength + 6;
         }
 
@@ -29,13 +29,13 @@ internal class NetworkInformationSection : Section, INetworkInformationSection
 
     public IReadOnlyCollection<IServiceInformationDescriptor> Descriptors => _descriptors.AsReadOnly();
 
-    public IReadOnlyCollection<INetworkInformationSection.INetworkInfo> NetworkInfos => _entries.AsReadOnly();
+    public IReadOnlyCollection<INetworkInformationSection.ITransportStreamInfo> NetworkInfos => _entries.AsReadOnly();
 }
 
-internal class NetworkInfoEntry : INetworkInformationSection.INetworkInfo
+internal class TransportStreamInfo : INetworkInformationSection.ITransportStreamInfo
 {
     private List<Descriptor> _descriptors = [];
-    internal NetworkInfoEntry(ReadOnlySpan<byte> data)
+    internal TransportStreamInfo(ReadOnlySpan<byte> data)
     {
         TransportStreamId = (ushort)((data[0] << 8) | data[1]);
         OriginalNetworkId = (ushort)((data[2] << 8) | data[3]);

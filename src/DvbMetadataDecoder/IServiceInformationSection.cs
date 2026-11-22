@@ -52,8 +52,8 @@ public interface INetworkInformationSection : IServiceInformationSection
 {
     ushort NetworkId { get; }
     IReadOnlyCollection<IServiceInformationDescriptor> Descriptors { get; }
-    IReadOnlyCollection<INetworkInfo> NetworkInfos { get; }
-    public interface INetworkInfo
+    IReadOnlyCollection<ITransportStreamInfo> NetworkInfos { get; }
+    public interface ITransportStreamInfo
     {
         ushort TransportStreamId { get; }
         ushort OriginalNetworkId { get; }

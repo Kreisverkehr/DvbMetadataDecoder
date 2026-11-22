@@ -11,8 +11,10 @@ public interface IDvbMetadataRepository
     IReadOnlyCollection<IEventInformationTable> OtherTransportStreamPresentFollowingEventInformationTables { get; }
     IReadOnlyCollection<IEventInformationTable> ActualTransportStreamScheduleEventInformationTables { get; }
     IReadOnlyCollection<IEventInformationTable> OtherTransportStreamScheduleEventInformationTables { get; }
-    IReadOnlyCollection<IServiceDescriptionTable> ActualTransportStreamServiceDescriptionTables { get; }
+    IServiceDescriptionTable? ActualTransportStreamServiceDescriptionTable { get; }
     IReadOnlyCollection<IServiceDescriptionTable> OtherTransportStreamServiceDescriptionTables { get; }
+    INetworkInformationTable? ActualNetworkInformationTable { get; }
+    IReadOnlyCollection<INetworkInformationTable> OtherNetworkInformationTables { get; }
     IReadOnlyDictionary<ushort, ulong> GloballyUnknownDescriptors { get; }
 }
 
@@ -22,6 +24,7 @@ public class DvbMetadataRepository : IDvbMetadataRepository, IAsyncDisposable
     private readonly ProgramMapTableCollector _programMapTableCollector;
     private readonly EventInformationTableCollector _eventInformationTableCollector;
     private readonly ServiceDescriptionTableCollector _serviceDescriptionTableCollector;
+    private readonly NetworkInformationTableCollector _networkInformationTableCollector;
 
     public DvbMetadataRepository(IProgramAssociationTable pat, IServiceInformationSectionFactory sectionFactory)
     {
@@ -29,6 +32,7 @@ public class DvbMetadataRepository : IDvbMetadataRepository, IAsyncDisposable
         _programMapTableCollector = new(sectionFactory, pat);
         _eventInformationTableCollector = new(sectionFactory);
         _serviceDescriptionTableCollector = new(sectionFactory);
+        _networkInformationTableCollector = new(sectionFactory);
     }
 
     public IProgramAssociationTable ProgramAssociationTable => _pat;
@@ -47,11 +51,18 @@ public class DvbMetadataRepository : IDvbMetadataRepository, IAsyncDisposable
     public IReadOnlyCollection<IEventInformationTable> OtherTransportStreamScheduleEventInformationTables =>
         _eventInformationTableCollector.OtherTransportStreamScheduleEventInformationTables;
 
-    public IReadOnlyCollection<IServiceDescriptionTable> ActualTransportStreamServiceDescriptionTables =>
-        _serviceDescriptionTableCollector.ActualTransportStreamServiceDescriptionTables;
+    public IServiceDescriptionTable? ActualTransportStreamServiceDescriptionTable =>
+        _serviceDescriptionTableCollector.ActualTransportStreamServiceDescriptionTables
+            .FirstOrDefault(table => table.TransportStreamId == _pat.TransportStreamId);
 
     public IReadOnlyCollection<IServiceDescriptionTable> OtherTransportStreamServiceDescriptionTables =>
         _serviceDescriptionTableCollector.OtherTransportStreamServiceDescriptionTables;
+
+    public INetworkInformationTable? ActualNetworkInformationTable =>
+        _networkInformationTableCollector.ActualNetworkInformationTables.FirstOrDefault();
+
+    public IReadOnlyCollection<INetworkInformationTable> OtherNetworkInformationTables =>
+        _networkInformationTableCollector.OtherNetworkInformationTables;
 
     public IReadOnlyDictionary<ushort, ulong> GloballyUnknownDescriptors => Descriptor.UnknownDescriptors.AsReadOnly();
 
@@ -60,5 +71,6 @@ public class DvbMetadataRepository : IDvbMetadataRepository, IAsyncDisposable
         await _programMapTableCollector.DisposeAsync().ConfigureAwait(false);
         await _eventInformationTableCollector.DisposeAsync().ConfigureAwait(false);
         await _serviceDescriptionTableCollector.DisposeAsync().ConfigureAwait(false);
+        await _networkInformationTableCollector.DisposeAsync().ConfigureAwait(false);
     }
 }

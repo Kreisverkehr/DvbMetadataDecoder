@@ -8,6 +8,7 @@ namespace Kreisverkehr.DvbMetadataDecoder;
 [JsonDerivedType(typeof(IProgramMapTable), nameof(IProgramMapTable))]
 [JsonDerivedType(typeof(IEventInformationTable), nameof(IEventInformationTable))]
 [JsonDerivedType(typeof(IServiceDescriptionTable), nameof(IServiceDescriptionTable))]
+[JsonDerivedType(typeof(INetworkInformationTable), nameof(INetworkInformationTable))]
 public interface IServiceInformationTable;
 
 public interface IProgramAssociationTable : IServiceInformationTable
@@ -53,6 +54,15 @@ public interface IServiceDescriptionTable : IServiceInformationTable
     ushort OriginalNetworkId { get; }
     byte VersionNumber { get; }
     IReadOnlyCollection<IServiceDescriptionSection.IServiceDescription> Services { get; }
+}
+
+public interface INetworkInformationTable : IServiceInformationTable
+{
+    byte TableId { get; }
+    ushort NetworkId { get; }
+    byte VersionNumber { get; }
+    IReadOnlyCollection<IServiceInformationDescriptor> Descriptors { get; }
+    IReadOnlyCollection<INetworkInformationSection.ITransportStreamInfo> TransportStreams { get; }
 }
 
 public interface IEventInformationSubtable
