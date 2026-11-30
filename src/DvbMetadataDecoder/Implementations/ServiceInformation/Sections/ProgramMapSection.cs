@@ -50,7 +50,7 @@ internal class ProgramMapSection : Section, IProgramMapSection
             Descriptor.AddDescriptors(data.Slice(5, esInfoLength), _descriptors);
         }
 
-        public StreamTypeInfo StreamType => StaticValues.StreamTypes[_streamType];
+        public StreamTypeInfo StreamType => StaticValues.StreamTypes.GetValueOrDefault(_streamType) ?? new(_streamType, string.Empty, StreamCategory.Unknown);
         public ushort ElementaryPid => _elementaryPid;
         public IReadOnlyCollection<IServiceInformationDescriptor> Descriptors => _descriptors.AsReadOnly();
     }

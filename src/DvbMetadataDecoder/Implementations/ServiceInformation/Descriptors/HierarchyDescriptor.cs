@@ -27,7 +27,7 @@ internal class HierarchyDescriptor : Descriptor, IHierarchyDescriptor
 
     public byte HierarchyType { get; private set; }
 
-    public string HierarchyTypeDescription => StaticValues.HierarchyTypes[HierarchyType];
+    public string HierarchyTypeDescription => StaticValues.HierarchyTypes.GetValueOrDefault(HierarchyType) ?? string.Empty;
 
     public byte HierarchyLayerIndex { get; private set; }
 
