@@ -9,6 +9,7 @@ public sealed class DvbEncoding : Encoding
     static DvbEncoding()
     {
         RegisterProvider(CodePagesEncodingProvider.Instance);
+        RegisterProvider(IsoEncodingProvider.Instance);
     }
 
     private DvbEncoding()
